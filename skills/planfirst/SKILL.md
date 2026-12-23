@@ -1,9 +1,9 @@
 ---
-name: "don-dependencio"
+name: "planfirst"
 description: "Flujo con plan aprobado para cambios de código no triviales en un repo o workspace: bugs, funcionalidades, refactors, migraciones. Usar también al retomar un plan o handoff. No usar para preguntas puntuales ni cambios triviales."
 ---
 
-# Don Dependencio
+# Planfirst
 
 Flujo portable para Claude Code, Codex y OpenCode. Las instrucciones locales del proyecto (`AGENTS.md`, `CLAUDE.md` o equivalentes) y la petición del usuario prevalecen sobre esta skill. Esta skill no concede permisos que no se hayan dado.
 
