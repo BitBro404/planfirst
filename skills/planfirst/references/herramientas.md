@@ -18,8 +18,9 @@ No instales nada sin la aprobación del usuario. Usa solo las fuentes oficiales 
 **Contrato:** un informe que permita responder sin releer el repo: módulos y sus responsabilidades, quién importa o llama a quién, puntos de entrada, contratos entre repos (APIs, eventos, tablas compartidas) y nodos críticos (muy referenciados).
 
 **Sustituto (sin Graphify):**
-1. Lista los archivos con `git ls-files` (o `rg --files`), excluyendo vendor, build y lockfiles.
-2. Extrae las importaciones con `rg` según el lenguaje (`^import|^from .* import` en Python, `import .* from|require\(` en JS/TS, `^use ` en Rust, `import` en Java/Kotlin, `require|include` en PHP).
+1. Ejecuta `python3 <carpeta-de-esta-skill>/scripts/project_map.py <raíz>`. Solo necesita Python 3 y `git`. Escribe `PROJECT_MAP.md` (árbol, símbolos y archivos más importados) y su caché `project_map.json` en `.ai/`, o en la carpeta que indiques con `--out`. Usa expresiones regulares en casi todos los lenguajes: orienta, pero no prueba quién llama a quién.
+   Si no hay Python 3 o falla, dilo y lista los archivos con `git ls-files` (o `rg --files`), excluyendo vendor, build y lockfiles.
+2. Extrae las importaciones del alcance con `rg` según el lenguaje (`^import|^from .* import` en Python, `import .* from|require\(` en JS/TS, `^use ` en Rust, `import` en Java/Kotlin, `require|include` en PHP).
 3. Agrupa por carpeta o paquete y escribe en `DEPENDENCY_MAP.md` un árbol indentado `módulo → depende de`, con los 10 módulos más referenciados y los puntos de entrada (main, rutas, comandos, workers).
 4. Marca cada relación como `[import]` (comprobada con búsqueda) o `[inferida]`. No afirmes llamadas en tiempo de ejecución que no hayas visto.
 5. Anota el comando exacto y la fecha para poder regenerarlo.
