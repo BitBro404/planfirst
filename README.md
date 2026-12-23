@@ -1,16 +1,18 @@
 # Don Dependencio 🧓📦
 
-Skill portable (Claude Code, Codex y OpenCode) que obliga al agente a trabajar como una persona senior:
+Skill portable (Claude Code, Codex y OpenCode) que obliga al agente a trabajar como una persona senior en los cambios de código no triviales. Las preguntas y los cambios triviales van por una vía rápida, sin plan ni mapa.
+
+En el flujo completo:
 
 1. recupera el contexto,
-2. mapea las dependencias con **Graphify**,
+2. mapea las dependencias con **Graphify** si la tarea toca dependencias, contratos o arquitectura,
 3. planifica en disco y espera tu aprobación,
 4. pide permiso aparte para cambios de dependencias o de esquema de datos,
 5. implementa el cambio mínimo con la prueba primero (**Ponytail**),
 6. aplica **Modern Web Guidance** en la UI,
 7. comprime la salida de terminal con **RTK** y responde en estilo **Caveman**,
 8. deja un handoff reanudable,
-9. carga por defecto la skill adecuada en cada fase (`investigate-first`, `surgical-patch`, `lean-build`, `safe-refactor`, `migration`, `verify-and-stop`, `ponytail-review`…). Ver "Skills por fase" en [`SKILL.md`](skills/don-dependencio/SKILL.md).
+9. carga la skill de cada fase solo cuando se cumple su condición (`investigate-first`, `surgical-patch`, `lean-build`, `safe-refactor`, `migration`, `verify-and-stop`, `ponytail-review`…). Ver [`references/skills-por-fase.md`](skills/don-dependencio/references/skills-por-fase.md).
 
 ## Instalar la skill
 
@@ -31,7 +33,7 @@ Añade a las instrucciones globales de cada agente:
 
 ```markdown
 ## Skill obligatoria
-En toda tarea de análisis, bug, cambio o revisión de código en un repositorio, carga y sigue la skill `don-dependencio` antes de actuar.
+En todo cambio de código no trivial en un repositorio, y al retomar un plan o handoff, carga y sigue la skill `don-dependencio` antes de actuar.
 ```
 
 ## Herramientas obligatorias
