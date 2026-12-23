@@ -8,6 +8,7 @@ Si el proyecto ya define una carpeta para planes y handoffs (por ejemplo `docs/`
 - `.ai/HANDOFF.md`
 - `.ai/DEPENDENCY_MAP.md`
 - `.ai/PROJECT_MEMORY.md`
+- `.ai/PROJECT_MAP.md` y `.ai/project_map.json`: solo si se usó el sustituto de Graphify. Son regenerables.
 
 No hagas commit de `.ai/` ni lo añadas a `.gitignore` sin preguntar.
 

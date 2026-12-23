@@ -1,9 +1,9 @@
 ---
-name: "don-dependencio"
+name: "planfirst"
 description: "Flujo con plan aprobado para cambios de código no triviales en un repo o workspace: bugs, funcionalidades, refactors, migraciones. Usar también al retomar un plan o handoff. No usar para preguntas puntuales ni cambios triviales."
 ---
 
-# Don Dependencio
+# Planfirst
 
 Flujo portable para Claude Code, Codex y OpenCode. Las instrucciones locales del proyecto (`AGENTS.md`, `CLAUDE.md` o equivalentes) y la petición del usuario prevalecen sobre esta skill. Esta skill no concede permisos que no se hayan dado.
 
@@ -48,6 +48,8 @@ Crea o actualiza `DEPENDENCY_MAP.md` **solo si** la tarea toca dependencias, con
 
 Expón el resultado esperado, el alcance, los hechos comprobados, los riesgos, las dependencias afectadas y las dudas. Pregunta solo lo que la inspección no resuelve y que cambie el alcance, los datos, la UX o la arquitectura. Mientras haya una duda bloqueante, no toques código de producto. Si no hay dudas, dilo.
 
+Si algo no es realizable, en esta fase o en cualquier otra, dilo con el motivo y la evidencia, ofrece alternativas con su costo y espera la decisión del usuario. No lo sustituyas en silencio por otra tarea ni lo marques como hecho.
+
 ## 3. Plan en disco y aprobación
 
 Escribe o actualiza el plan **antes** de editar la implementación. Debe ser breve pero ejecutable por otro agente: objetivo, alcance y exclusiones, archivos y módulos, criterios de aceptación, estrategia de pruebas, riesgos, comandos de verificación y tareas atómicas (`[ ]`, `[~]`, `[x]`) con sus dependencias y el siguiente paso. Separa hechos, supuestos y preguntas abiertas.
@@ -61,13 +63,18 @@ Pide aprobación aparte para:
 - **Dependencias:** antes de añadir, quitar o modificar paquetes (manifiestos y lockfiles), explica la necesidad, la alternativa sin cambio, el costo y riesgo, y el alcance exacto.
 - **Esquema de datos:** antes de crear, alterar o eliminar tablas, colecciones, campos, índices, constraints o migraciones SQL/NoSQL, explica el impacto en los datos, las alternativas descartadas, la migración y el rollback, y cómo se verificará.
 - **Entornos compartidos:** antes de escribir en bases de datos o servicios que no sean locales.
+- **Git:** antes de hacer commit, push, merge, rebase, reset o cualquier operación que descarte trabajo. Si el usuario ya pidió esa operación concreta, no vuelvas a preguntar.
 
 No ejecutes nada de esto hasta recibir el sí. Escribe estas preguntas completas y claras, sin comprimir.
 
 ## 5. Implementa (pruebas primero)
 
 - Sigue el orden del plan. Resuelve la causa raíz con el cambio más pequeño que cumpla los criterios.
-- Si el proyecto tiene pruebas, primero escribe o ajusta una que exprese el resultado pedido y comprueba que falla. Después implementa hasta que pase. Si no tiene pruebas, define una verificación reproducible en el plan.
+- Si el proyecto tiene pruebas, sigue este ciclo en cada cambio de comportamiento. Si no las tiene, define una verificación reproducible en el plan.
+  1. **RED:** escribe o ajusta una prueba que exprese el resultado pedido y comprueba que falla por el motivo correcto.
+  2. **GREEN:** haz el cambio mínimo para que pase.
+  3. **REFACTOR:** simplifica solo lo que has tocado, sin cambiar el comportamiento, y repite las pruebas. Omítelo si no hay nada que simplificar.
+- No debilites ni borres pruebas para obtener un resultado verde.
 - Reutiliza los patrones existentes, la biblioteca estándar, las APIs nativas y las dependencias ya instaladas. Nada de capas, opciones ni funciones especulativas.
 - Protege la seguridad, la accesibilidad, los datos y el manejo de errores.
 - Al cerrar cada tarea, marca su check en el plan. Si aparece alcance o riesgo nuevo, detén solo la parte afectada y consulta.
