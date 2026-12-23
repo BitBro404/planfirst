@@ -1,4 +1,4 @@
-# Don Dependencio 🧓📦
+# Plain First📦
 
 Skill portable (Claude Code, Codex y OpenCode) que obliga al agente a trabajar como una persona senior en los cambios de código no triviales. Las preguntas y los cambios triviales van por una vía rápida, sin plan ni mapa.
 
